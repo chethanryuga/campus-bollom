@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — Campus Lost &amp; Found</title>
+  <meta name="description" content="A fast, student-friendly campus lost-and-found web application for reporting, searching, and recovering lost belongings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#browse" class="brand" data-nav="browse" aria-label="CampusFind Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+            <path d="M11 8v6"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CampusFind</span>
+          <span class="brand-tag">Oakridge University</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#browse" class="nav-link active" data-nav="browse">Browse All</a>
+        <a href="#lost" class="nav-link" data-nav="lost">Lost Items</a>
+        <a href="#found" class="nav-link" data-nav="found">Found Items</a>
+        <a href="#report" class="nav-link" data-nav="report">Report Item</a>
+        <a href="#activity" class="nav-link" data-nav="activity">
+          My Activity
+          <span class="nav-badge" id="activity-count" hidden>0</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#report" class="btn btn-primary btn-sm" data-nav="report">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>Report Item</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#browse" class="mobile-nav-link active" data-nav="browse">Browse All</a>
+        <a href="#lost" class="mobile-nav-link" data-nav="lost">Lost Items</a>
+        <a href="#found" class="mobile-nav-link" data-nav="found">Found Items</a>
+        <a href="#report" class="mobile-nav-link" data-nav="report">Report an Item</a>
+        <a href="#activity" class="mobile-nav-link" data-nav="activity">My Activity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- VIEW: BROWSE / LOST / FOUND -->
+    <section id="view-listings" class="view-section">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Campus-wide Lost &amp; Found Network</span>
+            </div>
+            <h1 id="hero-title">Lost something on campus? Let’s get it back.</h1>
+            <p id="hero-subtitle">Search real-time student reports, check items turned in at campus security desks, or post a missing belonging in under 60 seconds.</p>
+            <div class="hero-cta-row">
+              <a href="#report" class="btn btn-primary" data-report-type="lost">I Lost Something</a>
+              <a href="#report" class="btn btn-secondary" data-report-type="found">I Found Something</a>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Campus recovery statistics">
+            <div class="stat-card stat-lost">
+              <span class="stat-value" id="stat-lost">0</span>
+              <span class="stat-label">Active Lost Reports</span>
+            </div>
+            <div class="stat-card stat-found">
+              <span class="stat-value" id="stat-found">0</span>
+              <span class="stat-label">Found &amp; Ready</span>
+            </div>
+            <div class="stat-card stat-claimed">
+              <span class="stat-value" id="stat-claimed">0</span>
+              <span class="stat-label">Returned to Owners</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="container">
+        <div class="toolbar-card" role="region" aria-label="Search and filter items">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search by item, brand, building, or keyword (e.g. AirPods, library, Hydro Flask)..."
+                aria-label="Search lost and found items"
+              />
+              <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+            </div>
+
+            <div class="filter-controls">
+              <select id="status-filter" class="select-input" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="lost">Lost Only</option>
+                <option value="found">Found Only</option>
+                <option value="claimed">Claimed / Returned</option>
+              </select>
+
+              <select id="location-filter" class="select-input" aria-label="Filter by campus location">
+                <option value="all">All Locations</option>
+              </select>
+
+              <select id="sort-select" class="select-input" aria-label="Sort items">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="urgent">Urgent / High Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="category-chips" id="category-chips" role="tablist" aria-label="Filter by category">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="results-bar">
+          <p class="results-count" id="results-count">Showing 0 items</p>
+          <button type="button" id="reset-filters-btn" class="btn-link" hidden>Reset all filters</button>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="listings-grid" id="listings-grid" aria-live="polite">
+          <!-- Cards populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+          <h3>No matching items found</h3>
+          <p>Try adjusting your search keywords or clearing filters. Still haven’t seen your item?</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-secondary" id="empty-reset-btn">Clear Filters</button>
+            <a href="#report" class="btn btn-primary" data-nav="report">Post a Lost Report</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: REPORT FORM -->
+    <section id="view-report" class="view-section" hidden>
+      <div class="container narrow-container">
+        <div class="page-header">
+          <a href="#browse" class="back-link" data-nav="browse">&larr; Back to Listings</a>
+          <h1>Report a Lost or Found Item</h1>
+          <p>Provide clear details so fellow students or campus staff can match and return the item quickly.</p>
+        </div>
+
+        <form id="report-form" class="report-card" novalidate>
+          <!-- Report Type Segmented Control -->
+          <div class="form-group">
+            <label class="form-label">What are you reporting?</label>
+            <div class="segmented-control" role="radiogroup" aria-label="Report type">
+              <label class="segment-option">
+                <input type="radio" name="reportType" value="lost" checked />
+                <span class="segment-box segment-lost">
+                  <strong>I Lost Something</strong>
+                  <small>Looking for a missing item</small>
+                </span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="reportType" value="found" />
+                <span class="segment-box segment-found">
+                  <strong>I Found Something</strong>
+                  <small>Help return an item to its owner</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="item-title" class="form-label">Item Name <span class="req">*</span></label>
+              <input type="text" id="item-title" name="title" class="form-input" placeholder="e.g., Silver MacBook Air 13&quot; or Blue Hydro Flask" required maxlength="80" />
+              <span class="field-error" id="err-title"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="item-category" class="form-label">Category <span class="req">*</span></label>
+              <select id="item-category" name="category" class="form-input" required>
+                <option value="">Select a category...</option>
+                <option value="Electronics">Electronics</option>
+                <option value="IDs & Keys">IDs &amp; Keys</option>
+                <option value="Bags & Bottles">Bags &amp; Bottles</option>
+                <option value="Books & Notes">Books &amp; Notes</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+              <span class="field-error" id="err-category"></span>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="item-location" class="form-label">Campus Location <span class="req">*</span></label>
+              <select id="item-location" name="location" class="form-input" required>
+                <option value="">Where was it lost or found?</option>
+                <option value="Main Library (3rd Floor)">Main Library (3rd Floor)</option>
+                <option value="Student Union Café">Student Union Café</option>
+                <option value="Engineering Quad">Engineering Quad</option>
+                <option value="Science Hall Lab 204">Science Hall Lab 204</option>
+                <option value="Recreation Center">Recreation Center</option>
+                <option value="North Shuttle Stop">North Shuttle Stop</option>
+                <option value="Arts & Humanities Building">Arts &amp; Humanities Building</option>
+                <option value="Other Campus Area">Other Campus Area</option>
+              </select>
+              <span class="field-error" id="err-location"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="item-date" class="form-label">Date <span class="req">*</span></label>
+              <input type="date" id="item-date" name="date" class="form-input" required />
+              <span class="field-error" id="err-date"></span>
+            </div>
+          </div>
+
+          <div class="form-group" id="custom-location-group" hidden>
+            <label for="item-custom-location" class="form-label">Specific Location Details</label>
+            <input type="text" id="item-custom-location" name="customLocation" class="form-input" placeholder="e.g., Outside Lecture Hall B, near bike racks" maxlength="80" />
+          </div>
+
+          <div class="form-group">
+            <label for="item-description" class="form-label">Description &amp; Identifying Details <span class="req">*</span></label>
+            <textarea id="item-description" name="description" class="form-input form-textarea" rows="3" placeholder="Color, brand, stickers, case, or anything that helps identify the item..." required maxlength="400"></textarea>
+            <span class="field-error" id="err-description"></span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="item-verification" class="form-label">Verification Question <span class="opt">(Recommended)</span></label>
+              <input type="text" id="item-verification" name="verification" class="form-input" placeholder="e.g., What lock-screen wallpaper or keychain is attached?" maxlength="120" />
+            </div>
+
+            <div class="form-group">
+              <label for="item-urgency" class="form-label">Priority</label>
+              <select id="item-urgency" name="urgency" class="form-input">
+                <option value="normal">Standard</option>
+                <option value="urgent">Urgent (ID, Keys, Medication, Laptop)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="reporter-name" class="form-label">Your Name <span class="req">*</span></label>
+              <input type="text" id="reporter-name" name="reporterName" class="form-input" placeholder="e.g., Maya Lin" required maxlength="60" />
+              <span class="field-error" id="err-reporterName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reporter-email" class="form-label">Campus Email <span class="req">*</span></label>
+              <input type="email" id="reporter-email" name="reporterEmail" class="form-input" placeholder="e.g., mlin@oakridge.edu" required maxlength="90" />
+              <span class="field-error" id="err-reporterEmail"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="item-photo" class="form-label">Photo <span class="opt">(Optional)</span></label>
+            <div class="photo-upload-box">
+              <input type="file" id="item-photo" name="photo" accept="image/*" class="file-input" />
+              <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+                <img id="photo-preview" src="" alt="Uploaded item preview" />
+                <button type="button" id="remove-photo-btn" class="btn btn-sm btn-secondary">Remove photo</button>
+              </div>
+              <p class="upload-hint" id="upload-hint">Upload a JPG or PNG photo to help students recognize the item faster.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a href="#browse" class="btn btn-secondary" data-nav="browse">Cancel</a>
+            <button type="submit" class="btn btn-primary">Publish Report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: MY ACTIVITY -->
+    <section id="view-activity" class="view-section" hidden>
+      <div class="container">
+        <div class="page-header activity-header">
+          <div>
+            <h1>My Activity</h1>
+            <p>Track items you’ve reported, bookmarked, or submitted a claim for during this session.</p>
+          </div>
+          <button type="button" id="reset-demo-btn" class="btn btn-secondary btn-sm">Reset Demo Data</button>
+        </div>
+
+        <div class="activity-sections">
+          <div class="activity-panel">
+            <h2>My Submitted Reports <span class="pill-count" id="my-reports-count">0</span></h2>
+            <div id="my-reports-list" class="activity-list"></div>
+          </div>
+
+          <div class="activity-panel">
+            <h2>Saved / Bookmarked Items <span class="pill-count" id="saved-count">0</span></h2>
+            <div id="saved-list" class="activity-list"></div>
+          </div>
+
+          <div class="activity-panel">
+            <h2>My Claims &amp; Tips <span class="pill-count" id="claims-count">0</span></h2>
+            <div id="claims-list" class="activity-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Item Detail Modal -->
+  <div class="modal-backdrop" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close item details">&times;</button>
+      <div id="modal-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CampusFind</strong> &middot; Oakridge University Lost &amp; Found Prototype
+        <p class="footer-note">All listings, names, and campus locations shown are fictional sample data for demonstration.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#browse" data-nav="browse">Browse</a>
+        <a href="#lost" data-nav="lost">Lost</a>
+        <a href="#found" data-nav="found">Found</a>
+        <a href="#report" data-nav="report">Report</a>
+        <a href="#activity" data-nav="activity">My Activity</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
